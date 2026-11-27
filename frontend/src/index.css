@@ -1,0 +1,310 @@
+/* =====================================================================
+   Tema FST UIN Syarif Hidayatullah Jakarta di atas Bootstrap 5
+   Warna diambil dari emblem UIN: biru bola dunia, emas orbit, hijau buku.
+   ===================================================================== */
+
+:root {
+  /* Palet identitas */
+  --fst-blue: #005f8f;
+  --fst-blue-rgb: 0, 95, 143;
+  --fst-blue-dark: #004a70;
+  --fst-navy: #0b2f4a;
+  --fst-navy-2: #123c5c;
+  --fst-gold: #c19a1a;
+  --fst-gold-soft: #f6eccb;
+  --fst-green: #1f7a3a;
+  --fst-paper: #f6f6f3;
+  --sidebar-width: 264px;
+
+  /* Bootstrap: font & warna dasar */
+  --bs-font-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-color: #1d2433;
+  --bs-secondary-color: #5b6475;
+  --bs-border-color: #e3e4e8;
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-lg: 0.625rem;
+
+  /* Bootstrap: warna primary = biru UIN */
+  --bs-primary: var(--fst-blue);
+  --bs-primary-rgb: var(--fst-blue-rgb);
+  --bs-primary-bg-subtle: #e3eff6;
+  --bs-primary-border-subtle: #b6d3e4;
+  --bs-primary-text-emphasis: #003b5a;
+  --bs-success: var(--fst-green);
+  --bs-success-rgb: 31, 122, 58;
+  --bs-link-color: var(--fst-blue);
+  --bs-link-color-rgb: var(--fst-blue-rgb);
+  --bs-link-hover-color: var(--fst-blue-dark);
+  --bs-link-hover-color-rgb: 0, 74, 112;
+  --bs-focus-ring-color: rgba(var(--fst-blue-rgb), 0.25);
+}
+
+body {
+  background-color: var(--fst-paper);
+  -webkit-font-smoothing: antialiased;
+  font-size: 0.9375rem;
+}
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Komponen Bootstrap yang warnanya ditulis langsung di CSS ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--fst-blue);
+  --bs-btn-border-color: var(--fst-blue);
+  --bs-btn-hover-bg: var(--fst-blue-dark);
+  --bs-btn-hover-border-color: var(--fst-blue-dark);
+  --bs-btn-active-bg: var(--fst-blue-dark);
+  --bs-btn-active-border-color: var(--fst-blue-dark);
+  --bs-btn-disabled-bg: var(--fst-blue);
+  --bs-btn-disabled-border-color: var(--fst-blue);
+  --bs-btn-focus-shadow-rgb: var(--fst-blue-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--fst-blue);
+  --bs-btn-border-color: var(--fst-blue);
+  --bs-btn-hover-bg: var(--fst-blue);
+  --bs-btn-hover-border-color: var(--fst-blue);
+  --bs-btn-active-bg: var(--fst-blue);
+}
+.btn {
+  font-weight: 600;
+  --bs-btn-font-size: 0.875rem;
+}
+.pagination {
+  --bs-pagination-color: var(--fst-blue);
+  --bs-pagination-active-bg: var(--fst-blue);
+  --bs-pagination-active-border-color: var(--fst-blue);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--fst-blue-rgb), 0.25);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #7fb2cf;
+  box-shadow: 0 0 0 0.2rem rgba(var(--fst-blue-rgb), 0.18);
+}
+.form-control,
+.form-select {
+  font-size: 0.9rem;
+}
+.input-group-text {
+  background-color: #fafafa;
+}
+.progress {
+  --bs-progress-bar-bg: var(--fst-blue);
+  --bs-progress-bg: #e9ebef;
+}
+.list-group {
+  --bs-list-group-active-bg: var(--fst-blue);
+  --bs-list-group-active-border-color: var(--fst-blue);
+}
+.spinner-border.text-primary {
+  color: var(--fst-blue) !important;
+}
+
+/* Kartu: garis tipis, bayangan sangat halus */
+.card {
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-cap-bg: #fff;
+}
+.card.shadow-sm {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+.table {
+  --bs-table-hover-bg: #f3f6f9;
+  font-size: 0.9rem;
+}
+.table > thead th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  background: #fafafa;
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  z-index: 1030;
+  background: var(--fst-navy);
+  color: #fff;
+}
+@media (min-width: 992px) {
+  .app-main {
+    margin-left: var(--sidebar-width);
+  }
+}
+.app-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+  padding: 0.55rem 0.85rem;
+}
+.app-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.app-sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-left-color: var(--fst-gold);
+}
+.app-sidebar .sidebar-section {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(193, 154, 26, 0.9);
+}
+.app-sidebar .sidebar-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.app-header {
+  height: 64px;
+  background: #fff;
+}
+
+/* ---------- Brand / logo ---------- */
+.brand-mark {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.brand-text {
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.brand-text .brand-title {
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.brand-text .brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+/* ---------- Komponen kecil ---------- */
+.min-w-0 {
+  min-width: 0;
+}
+.avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+.thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  line-height: 1;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.notif-unread {
+  background: var(--bs-primary-bg-subtle);
+}
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+/* Kartu statistik */
+.stat-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Timeline riwayat status */
+.timeline {
+  border-left: 2px solid var(--bs-border-color);
+  margin-left: 0.35rem;
+  padding-left: 1.25rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.72rem;
+  top: 0.3rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--fst-blue);
+}
+
+/* Gelembung diskusi */
+.bubble {
+  max-width: 85%;
+  border-radius: 0.875rem;
+  padding: 0.65rem 1rem;
+}
+.bubble-mine {
+  border-bottom-right-radius: 0.25rem;
+}
+.bubble-other {
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Kotak unggah foto */
+.upload-box {
+  border: 2px dashed var(--bs-border-color);
+  background: #fafafa;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.upload-box:hover {
+  border-color: var(--fst-blue);
+}
+
+/* ---------- Halaman login / register ---------- */
+.auth-panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--fst-navy);
+  color: #fff;
+}
+.auth-orbits {
+  position: absolute;
+  right: -180px;
+  bottom: -160px;
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+}
+.auth-panel .gold-rule {
+  width: 48px;
+  height: 3px;
+  background: var(--fst-gold);
+}
+.auth-check {
+  color: var(--fst-gold);
+}
+
+/* Sidebar versi HP (offcanvas) harus berada di atas backdrop */
+.offcanvas.app-sidebar {
+  z-index: 1045;
+}

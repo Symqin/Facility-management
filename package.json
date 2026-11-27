@@ -1,0 +1,16 @@
+{
+  "name": "campus-facility-management",
+  "private": true,
+  "description": "Campus Service & Facility Management - React (Vite) + Express.js + PostgreSQL",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:init": "npm --prefix backend run db:init --",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "mail:test": "npm --prefix backend run mail:test --"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
