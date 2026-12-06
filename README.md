@@ -89,15 +89,14 @@ Akun demo memakai domain `.test` (khusus pengujian) agar email reset password ti
 
 ### Data Contoh (FST UIN Syarif Hidayatullah Jakarta)
 
-Gedung dan fasilitas pada data awal mengacu pada FST UIN Jakarta, Kampus 1, Jl. Ir. H. Juanda No. 95, Ciputat:
+Gedung pada data awal mengacu pada FST UIN Jakarta, Kampus 1, Jl. Ir. H. Juanda No. 95, Ciputat:
 
-| Gedung | Isi | Sumber |
+| Gedung | Ruangan yang diketahui | Sumber |
 | ------ | --- | ------ |
 | Gedung Fakultas Sains dan Teknologi (7 lantai) | Mushola Al-Hikmah (Lt. 1), Ruang D.3015 (Lt. 3), Teater (Lt. 6) | uinjakarta.id, akun resmi FST, OpenStreetMap |
 | Gedung Pusat Laboratorium Terpadu / PLT (6 lantai) | Lt. dasar Lab Uji Material, Lt. 2 Lab Fisika, Lt. 3 Lab Kimia, Lt. 4 Lab Biologi, Lt. 5–6 Lab Komputer (TISIMAT) | plt.uinjakarta.id, OpenStreetMap |
-| Gedung Praktikum Agribisnis | Lahan PPG UIN Jakarta, diresmikan Februari 2025 (lantai & koordinat belum diverifikasi) | plt.puslab.net |
 
-Koordinat Gedung FST dan PLT diambil dari OpenStreetMap. Laporan, komentar, dan rating pada data awal adalah contoh fiktif untuk demo.
+Koordinat Gedung FST dan PLT diambil dari OpenStreetMap. **Data fasilitas sengaja dikosongkan**: admin menambahkannya sendiri melalui menu **Fasilitas** (nama, kategori, gedung, lantai, ruangan, kondisi). Laporan, komentar, dan rating pada data awal adalah contoh fiktif untuk demo.
 
 ## Hak Akses
 

@@ -4,15 +4,12 @@
 //                                   pengguna sendiri (selain akun demo) DIPERTAHANKAN.
 //   npm run db:init -- --fresh   -> kosongkan semuanya, hanya akun demo yang dibuat.
 //
-// Data gedung & fasilitas mengacu pada Fakultas Sains dan Teknologi (FST)
-// UIN Syarif Hidayatullah Jakarta. Sumber:
+// Data gedung mengacu pada Fakultas Sains dan Teknologi (FST) UIN Syarif Hidayatullah Jakarta. Sumber:
 //   - Koordinat & jumlah lantai gedung : OpenStreetMap (way 1080085739 dan 534469481)
-//   - Laboratorium per lantai & alat    : https://plt.uinjakarta.id (Lab Komputer, Fisika, Kimia,
-//                                         Biologi, Uji Material)
-//   - Nama ruang Lab Komputer           : daftar lokasi ujian SSE UM-PTKIN 2025 (uinjkt.ac.id)
+//   - Laboratorium per lantai PLT       : https://plt.uinjakarta.id
 //   - Ruang D.3015 Lt. 3 Gedung FST     : https://uinjakarta.id/contact-us/
 //   - Mushola Al-Hikmah (Lt. 1), Teater (Lt. 6) Gedung FST : akun resmi FST & himpunan mahasiswa
-//   - Gedung Praktikum Agribisnis       : https://plt.puslab.net/archives/1469 (diresmikan 11 Feb 2025)
+// Data FASILITAS sengaja tidak diisi: admin menambahkannya sendiri melalui menu Fasilitas.
 // Laporan, komentar, dan rating adalah CONTOH (fiktif) untuk demo aplikasi.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,62 +61,24 @@ const BUILDINGS = [
     106.7531585,
     'Kampus 1, bersebelahan dengan Gedung FST. Lantai dasar: Lab Uji Material; Lt. 2: Lab Fisika; Lt. 3: Lab Kimia; Lt. 4: Lab Biologi; Lt. 5-6: Lab Komputer (TISIMAT).',
   ],
-  [
-    'AGB',
-    'Gedung Praktikum Agribisnis',
-    1,
-    null,
-    null,
-    'Berada di lahan PPG UIN Jakarta, diresmikan 11 Februari 2025. Jumlah lantai dan koordinat belum diverifikasi; silakan dilengkapi admin.',
-  ],
-];
-
-// [kunci, nama, kategori, kode gedung, lantai, ruangan, kondisi, deskripsi]
-// Lantai dasar ditulis sebagai lantai 1.
-const FACILITIES = [
-  // ---- Gedung FST ----
-  ['mushola', 'Mushola Al-Hikmah', 'Lainnya', 'FST', '1', 'Mushola Al-Hikmah', 'baik', 'Mushola di lantai 1 Gedung FST.'],
-  ['d3015', 'Ruang D.3015', 'Lainnya', 'FST', '3', 'D.3015', 'baik', 'Ruang di lantai 3 Gedung FST yang tercantum pada kontak resmi FST.'],
-  ['teater', 'Teater Gedung FST', 'Ruang Kelas', 'FST', '6', 'Teater', 'baik', 'Ruang teater di lantai 6 Gedung FST untuk kuliah umum, seminar, dan acara fakultas.'],
-  // ---- PLT lantai dasar: Lab Uji Material ----
-  ['uji', 'Laboratorium Uji Material', 'Laboratorium', 'PLT', '1', 'Lab Uji Material', 'baik', 'Satu ruangan di lantai dasar PLT sisi kanan. Karakterisasi termogravimetri dan difraksi sinar-X.'],
-  ['xrd', 'X-Ray Diffractometer (XRD) Shimadzu 7000', 'Laboratorium', 'PLT', '1', 'Lab Uji Material', 'baik', 'Alat difraksi sinar-X untuk karakterisasi material.'],
-  ['tga', 'Thermogravimetry Analysis (TGA) TA Instrument Q-50', 'Laboratorium', 'PLT', '1', 'Lab Uji Material', 'baik', 'Alat analisis termogravimetri.'],
-  // ---- PLT lantai 2: Lab Fisika ----
-  ['fisika', 'Laboratorium Fisika', 'Laboratorium', 'PLT', '2', 'Lab Fisika', 'baik', '5 ruang laboratorium, digunakan terutama oleh Prodi Fisika.'],
-  ['fisins', 'Lab Fisika Instrumentasi', 'Laboratorium', 'PLT', '2', 'Lab Fisika Instrumentasi', 'baik', 'Kapasitas 15 orang.'],
-  ['geofis', 'Lab Geofisika', 'Laboratorium', 'PLT', '2', 'Lab Geofisika', 'baik', 'Kapasitas 15 orang. Alat: GPS Handy Talky, Magnetic Susceptibility, Iris Syscal Junior Resistivity.'],
-  ['osilo', 'Osiloskop', 'Laboratorium', 'PLT', '2', 'Lab Fisika', 'baik', 'Alat ukur praktikum elektronika.'],
-  // ---- PLT lantai 3: Lab Kimia ----
-  ['kimia', 'Laboratorium Kimia', 'Laboratorium', 'PLT', '3', 'Lab Kimia', 'baik', '4 ruang laboratorium (maks. 20 peserta per kegiatan). Digunakan Prodi Kimia, Fisika, Biologi, dan Teknik Pertambangan.'],
-  ['spektro', 'Spectrophotometer Ultra Spec 100', 'Laboratorium', 'PLT', '3', 'Lab Kimia', 'baik', null],
-  ['fume', 'Fume Hood', 'Laboratorium', 'PLT', '3', 'Lab Kimia', 'baik', null],
-  // ---- PLT lantai 4: Lab Biologi ----
-  ['biologi', 'Laboratorium Biologi', 'Laboratorium', 'PLT', '4', 'Lab Biologi', 'baik', '4 ruang laboratorium (maks. 20 peserta per kegiatan). Digunakan Prodi Biologi dan Agribisnis.'],
-  ['zeiss', 'Mikroskop Zeiss Primostar 3', 'Laboratorium', 'PLT', '4', 'Lab Biologi', 'baik', null],
-  ['bsc', 'Biosafety Cabinet Tipe IIA', 'Laboratorium', 'PLT', '4', 'Lab Biologi', 'baik', null],
-  ['pcr', 'Realtime PCR', 'Laboratorium', 'PLT', '4', 'Lab Biologi', 'baik', null],
-  // ---- PLT lantai 5-6: Lab Komputer (TISIMAT) ----
-  ['kom5', 'Lab Komputer (TISIMAT) Lantai 5', 'Komputer', 'PLT', '5', 'Lab Komputer Lt. 5', 'baik', 'Lab Komputer TI, SI, dan Matematika menempati lantai 5-6 (8 ruang kelas, 20-30 peserta). Ruang: Lab Aplikasi 1, Lab Aplikasi 2, Lab Jaringan, Lab Matematika, Lab Multimedia 1, Lab Multimedia 2, Lab Programming, Lab Sistem Operasi.'],
-  ['kom6', 'Lab Komputer (TISIMAT) Lantai 6', 'Komputer', 'PLT', '6', 'Lab Komputer Lt. 6', 'baik', 'Ruang khusus: Lab Digital dan Robotik, Lab Data Sains, Lab Riset & Pengembangan, ELC Matematika.'],
 ];
 
 // Laporan CONTOH (fiktif) di lokasi nyata.
-// [email pelapor, kategori, kode gedung, kunci fasilitas, lantai, ruangan, judul, deskripsi, status, email petugas, hari lalu, foto, catatan status]
+// [email pelapor, kategori, kode gedung, lantai, ruangan, judul, deskripsi, status, email petugas, hari lalu, foto, catatan status]
 const REPORTS = [
-  ['pelapor@fst.uinjkt.test', 'Proyektor', 'FST', 'teater', '6', 'Teater', 'Proyektor Teater FST tidak menyala',
+  ['pelapor@fst.uinjkt.test', 'Proyektor', 'FST', '6', 'Teater', 'Proyektor Teater FST tidak menyala',
     'Proyektor di Teater lantai 6 Gedung FST tidak mau menyala saat kuliah umum, lampu indikator berkedip merah.',
     'selesai', 'petugas@fst.uinjkt.test', 20, 'projector.jpg', 'Lampu proyektor sudah diganti'],
-  ['pelapor@fst.uinjkt.test', 'Jaringan Internet', 'PLT', 'kom5', '5', 'Lab Komputer Lt. 5', 'WiFi Lab Komputer lantai 5 sering putus',
+  ['pelapor@fst.uinjkt.test', 'Jaringan Internet', 'PLT', '5', 'Lab Komputer Lt. 5', 'WiFi Lab Komputer lantai 5 sering putus',
     'Koneksi WiFi di Lab Komputer lantai 5 PLT terputus setiap beberapa menit saat praktikum.',
     'diproses', 'petugas@fst.uinjkt.test', 6, 'wifi.jpg', 'Sedang dicek teknisi jaringan'],
-  ['dosen@fst.uinjkt.test', 'AC', 'FST', 'mushola', '1', 'Mushola Al-Hikmah', 'AC Mushola Al-Hikmah bocor',
+  ['dosen@fst.uinjkt.test', 'AC', 'FST', '1', 'Mushola Al-Hikmah', 'AC Mushola Al-Hikmah bocor',
     'AC di Mushola Al-Hikmah lantai 1 Gedung FST meneteskan air ke karpet.',
     'menunggu', null, 2, 'ac.jpg', null],
-  ['dosen@fst.uinjkt.test', 'Komputer', 'PLT', 'kom6', '6', 'Lab Komputer Lt. 6', 'Satu PC di Lab Komputer lantai 6 mati total',
+  ['dosen@fst.uinjkt.test', 'Komputer', 'PLT', '6', 'Lab Komputer Lt. 6', 'Satu PC di Lab Komputer lantai 6 mati total',
     'Salah satu PC di Lab Komputer lantai 6 PLT tidak bisa booting.',
     'ditolak', 'teknisi@fst.uinjkt.test', 12, 'pc.jpg', 'Laporan duplikat, sudah ditangani pada laporan lain'],
-  ['pelapor@fst.uinjkt.test', 'Laboratorium', 'PLT', 'kimia', '3', 'Lab Kimia', 'Kursi praktikum Lab Kimia patah',
+  ['pelapor@fst.uinjkt.test', 'Laboratorium', 'PLT', '3', 'Lab Kimia', 'Kursi praktikum Lab Kimia patah',
     'Terdapat 3 kursi praktikum yang patah di Laboratorium Kimia lantai 3 PLT.',
     'menunggu', null, 1, 'chair.jpg', null],
 ];
@@ -183,30 +142,19 @@ async function main() {
       buildingId[b[0]] = rows[0].id;
     }
 
-    console.log('> Mengisi fasilitas ...');
-    const facilityId = {};
-    for (const [key, name, cat, bld, floor, room, condition, desc] of FACILITIES) {
-      const { rows } = await client.query(
-        `INSERT INTO facilities (name, category_id, building_id, floor, room, condition, description)
-         VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
-        [name, categoryId[cat], buildingId[bld], floor, room, condition, desc]
-      );
-      facilityId[key] = rows[0].id;
-    }
-
     console.log('> Mengisi contoh laporan ...');
     const reportIds = [];
     for (const r of REPORTS) {
-      const [reporter, cat, bld, fac, floor, room, title, desc, status, handler, daysAgo, sample, note] = r;
+      const [reporter, cat, bld, floor, room, title, desc, status, handler, daysAgo, sample, note] = r;
       // Salin foto contoh dari database/sample-photos ke folder uploads
       const photo = `sample-${sample}`;
       fs.copyFileSync(path.join(__dirname, 'sample-photos', sample), path.join(UPLOAD_DIR, photo));
       const { rows } = await client.query(
-        `INSERT INTO reports (user_id, category_id, building_id, facility_id, floor, room, title, description,
+        `INSERT INTO reports (user_id, category_id, building_id, floor, room, title, description,
                               status, handled_by, photo, created_at, updated_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11, NOW() - ($12 || ' days')::interval, NOW())
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, NOW() - ($11 || ' days')::interval, NOW())
          RETURNING id, created_at`,
-        [userId[reporter], categoryId[cat], buildingId[bld], facilityId[fac], floor, room, title, desc,
+        [userId[reporter], categoryId[cat], buildingId[bld], floor, room, title, desc,
           status, handler ? userId[handler] : null, photo, daysAgo]
       );
       const reportId = rows[0].id;
