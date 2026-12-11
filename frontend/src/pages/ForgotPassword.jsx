@@ -12,7 +12,6 @@ export default function ForgotPassword() {
   const { t, i18n } = useTranslation();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
-  const [devInbox, setDevInbox] = useState(null); // diisi backend jika email ditampung Mailpit
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -22,8 +21,7 @@ export default function ForgotPassword() {
     setLoading(true);
     try {
       // Bahasa dikirim agar email reset ditulis sesuai bahasa yang sedang dipakai
-      const { data } = await api.post('/auth/forgot-password', { email, lang: i18n.language });
-      setDevInbox(data.devInbox || null);
+      await api.post('/auth/forgot-password', { email, lang: i18n.language });
       setSent(true);
     } catch (err) {
       setError(errorMessage(err, t));
@@ -43,21 +41,6 @@ export default function ForgotPassword() {
               <div className="mt-1">{t('forgot.sentText', { email })}</div>
             </div>
           </div>
-          {devInbox && (
-            <div className="alert alert-warning mb-0 small">
-              <div className="fw-semibold">{t('forgot.devTitle')}</div>
-              <div className="mt-1">{t('forgot.devText')}</div>
-              <a
-                href={devInbox}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary btn-sm mt-3 d-inline-flex align-items-center gap-1"
-              >
-                <Icon name="send" size={14} />
-                {t('forgot.devOpen')}
-              </a>
-            </div>
-          )}
           <p className="small text-body-secondary mb-0">{t('forgot.notReceived')}</p>
           <button type="button" className="btn btn-outline-secondary w-100" onClick={() => setSent(false)}>
             {t('forgot.tryAgain')}

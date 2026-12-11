@@ -2,9 +2,10 @@ import bcrypt from 'bcryptjs';
 import { query } from '../config/db.js';
 import { httpError, requireFields } from '../utils/httpError.js';
 import { WhereBuilder } from '../utils/whereBuilder.js';
+import { removeUpload } from '../middleware/upload.js';
 
 const ROLES = ['admin', 'petugas', 'pelapor'];
-const COLUMNS = 'id, name, email, role, phone, created_at';
+const COLUMNS = 'id, name, email, role, phone, avatar, created_at';
 
 // GET /api/users?q=&role=  (admin)
 export async function list(req, res) {
@@ -68,7 +69,8 @@ export async function remove(req, res) {
   if (Number(req.params.id) === req.user.id) {
     throw httpError(400, 'SELF_DELETE', 'Anda tidak dapat menghapus akun sendiri');
   }
-  const { rowCount } = await query('DELETE FROM users WHERE id = $1', [req.params.id]);
+  const { rows, rowCount } = await query('DELETE FROM users WHERE id = $1 RETURNING avatar', [req.params.id]);
   if (!rowCount) throw httpError(404, 'NOT_FOUND', 'Pengguna tidak ditemukan');
+  removeUpload(rows[0].avatar);
   res.json({ message: 'Pengguna dihapus' });
 }

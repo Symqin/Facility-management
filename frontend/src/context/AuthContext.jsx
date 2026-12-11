@@ -55,12 +55,29 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  // Foto profil dikirim sebagai multipart/form-data (field "avatar")
+  async function updateAvatar(file) {
+    const body = new FormData();
+    body.append('avatar', file);
+    const { data } = await api.post('/auth/avatar', body);
+    saveSession(null, data.user);
+    return data.user;
+  }
+
+  async function removeAvatar() {
+    const { data } = await api.delete('/auth/avatar');
+    saveSession(null, data.user);
+    return data.user;
+  }
+
   const value = {
     user,
     loading,
     login,
     register,
     updateProfile,
+    updateAvatar,
+    removeAvatar,
     logout: clearSession,
     isAdmin: user?.role === 'admin',
     isStaff: user?.role === 'admin' || user?.role === 'petugas',

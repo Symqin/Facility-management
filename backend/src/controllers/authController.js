@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
 import { query, pool } from '../config/db.js';
 import { httpError, requireFields } from '../utils/httpError.js';
-import { sendMail, resetPasswordEmail, DEV_INBOX } from '../utils/mailer.js';
+import { sendMail, resetPasswordEmail } from '../utils/mailer.js';
+import { removeUpload } from '../middleware/upload.js';
 
 const RESET_MINUTES = 30; // masa berlaku link reset password
 const RESET_COOLDOWN_SECONDS = 60; // jeda minimal antar permintaan untuk email yang sama
@@ -38,7 +39,7 @@ export async function register(req, res) {
   const { rows } = await query(
     `INSERT INTO users (name, email, password, role, phone)
      VALUES ($1, $2, $3, 'pelapor', $4)
-     RETURNING id, name, email, role, phone, created_at`,
+     RETURNING id, name, email, role, phone, avatar, created_at`,
     [name, email, hash, phone || null]
   );
   const user = rows[0];
@@ -60,7 +61,7 @@ export async function login(req, res) {
 // GET /api/auth/me -> data user yang sedang login
 export async function me(req, res) {
   const { rows } = await query(
-    'SELECT id, name, email, role, phone, created_at FROM users WHERE id = $1',
+    'SELECT id, name, email, role, phone, avatar, created_at FROM users WHERE id = $1',
     [req.user.id]
   );
   if (!rows[0]) throw httpError(401, 'UNAUTHORIZED', 'Akun tidak ditemukan');
@@ -83,10 +84,35 @@ export async function updateProfile(req, res) {
 
   const { rows } = await query(
     `UPDATE users SET name = $1, phone = $2 WHERE id = $3
-     RETURNING id, name, email, role, phone, created_at`,
+     RETURNING id, name, email, role, phone, avatar, created_at`,
     [name.trim(), phone || null, req.user.id]
   );
   res.json({ token: signToken(rows[0]), user: rows[0] });
+}
+
+// POST /api/auth/avatar (multipart, field "avatar") -> unggah/ganti foto profil
+export async function updateAvatar(req, res) {
+  if (!req.file) throw httpError(400, 'PHOTO_REQUIRED', 'Foto wajib diunggah');
+  const old = await query('SELECT avatar FROM users WHERE id = $1', [req.user.id]);
+  const { rows } = await query(
+    `UPDATE users SET avatar = $1 WHERE id = $2
+     RETURNING id, name, email, role, phone, avatar, created_at`,
+    [req.file.filename, req.user.id]
+  );
+  removeUpload(old.rows[0]?.avatar); // hapus file foto lama dari folder uploads
+  res.json({ user: rows[0] });
+}
+
+// DELETE /api/auth/avatar -> hapus foto profil (kembali ke inisial nama)
+export async function removeAvatar(req, res) {
+  const old = await query('SELECT avatar FROM users WHERE id = $1', [req.user.id]);
+  const { rows } = await query(
+    `UPDATE users SET avatar = NULL WHERE id = $1
+     RETURNING id, name, email, role, phone, avatar, created_at`,
+    [req.user.id]
+  );
+  removeUpload(old.rows[0]?.avatar);
+  res.json({ user: rows[0] });
 }
 
 // ---------------------------------------------------------------------
@@ -100,13 +126,7 @@ export async function forgotPassword(req, res) {
   requireFields(req.body, ['email']);
   const email = req.body.email.trim().toLowerCase();
   const lang = req.body.lang === 'en' ? 'en' : 'id';
-  // devInbox hanya ada saat memakai Mailpit (mode pengujian lokal). Nilainya sama untuk
-  // semua email, sehingga tetap tidak membocorkan email mana yang terdaftar.
-  const done = () =>
-    res.json({
-      message: 'Jika email terdaftar, link reset password telah dikirim',
-      ...(DEV_INBOX ? { devInbox: DEV_INBOX } : {}),
-    });
+  const done = () => res.json({ message: 'Jika email terdaftar, link reset password telah dikirim' });
 
   const { rows } = await query('SELECT id, name, email FROM users WHERE email = $1', [email]);
   const user = rows[0];

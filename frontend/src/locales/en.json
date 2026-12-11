@@ -49,7 +49,6 @@
     "register": "Sign up",
     "noAccount": "Don't have an account?",
     "haveAccount": "Already have an account?",
-    "demo": "Demo accounts",
     "forgot": "Forgot password?"
   },
   "forgot": {
@@ -60,10 +59,7 @@
     "sentText": "If {{email}} is registered, a link to reset your password has been sent. The link is valid for 30 minutes.",
     "notReceived": "Didn't get the email? Check your spam folder, or wait 1 minute and send again.",
     "tryAgain": "Resend / use another email",
-    "backToLogin": "Back to sign in",
-    "devTitle": "Local testing mode",
-    "devText": "The app is not connected to a real mail server yet, so the email will not reach your Gmail/inbox. The reset email is kept in Mailpit.",
-    "devOpen": "Open Mailpit inbox"
+    "backToLogin": "Back to sign in"
   },
   "reset": {
     "title": "Create a new password",
@@ -221,7 +217,14 @@
     "changePassword": "Change Password",
     "currentPassword": "Current Password",
     "newPassword": "New Password",
-    "passwordHint": "Leave blank to keep your current password"
+    "passwordHint": "Leave blank to keep your current password",
+    "photo": "Profile Photo",
+    "changePhoto": "Change Photo",
+    "uploadPhoto": "Upload Photo",
+    "removePhoto": "Remove Photo",
+    "photoHint": "JPG, JPEG, or PNG, max 2 MB.",
+    "photoUpdated": "Profile photo updated",
+    "photoRemoved": "Profile photo removed"
   },
   "notif": {
     "new_report": "New report #{{id}}: {{title}}",

@@ -17,6 +17,7 @@ CREATE TABLE users (
   role        VARCHAR(10)  NOT NULL DEFAULT 'pelapor'
               CHECK (role IN ('admin','petugas','pelapor')),
   phone       VARCHAR(20),
+  avatar      VARCHAR(255),          -- nama file foto profil di folder uploads (boleh kosong)
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

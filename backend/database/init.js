@@ -92,9 +92,10 @@ async function main() {
       const exists = await client.query("SELECT to_regclass('public.users') AS t");
       if (exists.rows[0].t) {
         const demoEmails = DEMO_USERS.map((u) => u[1]);
+        // to_jsonb(users)->>'avatar' bernilai NULL bila database lama belum punya kolom avatar
         const { rows } = await client.query(
-          `SELECT name, email, password, role, phone, created_at FROM users
-           WHERE email <> ALL($1) AND email NOT LIKE '%@kampus.ac.id'`,
+          `SELECT name, email, password, role, phone, to_jsonb(users)->>'avatar' AS avatar, created_at FROM users
+           WHERE email <> ALL($1)`,
           [demoEmails]
         );
         keptUsers = rows;
@@ -120,8 +121,8 @@ async function main() {
     }
     for (const u of keptUsers) {
       await client.query(
-        'INSERT INTO users (name, email, password, role, phone, created_at) VALUES ($1,$2,$3,$4,$5,$6)',
-        [u.name, u.email, u.password, u.role, u.phone, u.created_at]
+        'INSERT INTO users (name, email, password, role, phone, avatar, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+        [u.name, u.email, u.password, u.role, u.phone, u.avatar, u.created_at]
       );
     }
 

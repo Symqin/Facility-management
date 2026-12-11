@@ -6,12 +6,6 @@ import { Alert, Field } from '../components/ui';
 import { errorMessage } from '../utils/format';
 import AuthShell from './AuthShell';
 
-const DEMO = [
-  { role: 'admin', email: 'admin@fst.uinjkt.test', password: 'admin123' },
-  { role: 'petugas', email: 'petugas@fst.uinjkt.test', password: 'petugas123' },
-  { role: 'pelapor', email: 'pelapor@fst.uinjkt.test', password: 'pelapor123' },
-];
-
 export default function Login() {
   const { t } = useTranslation();
   const { user, login } = useAuth();
@@ -81,23 +75,6 @@ export default function Login() {
           {t('auth.register')}
         </Link>
       </p>
-
-      <div className="border border-dashed rounded-3 p-3 mt-4" style={{ borderStyle: 'dashed' }}>
-        <p className="text-uppercase fw-semibold text-body-secondary small mb-2">{t('auth.demo')}</p>
-        <div className="row g-2">
-          {DEMO.map((d) => (
-            <div key={d.role} className="col-4">
-              <button
-                type="button"
-                className="btn btn-outline-secondary btn-sm w-100"
-                onClick={() => setForm({ email: d.email, password: d.password })}
-              >
-                {t(`role.${d.role}`)}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
     </AuthShell>
   );
 }

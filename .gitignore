@@ -5,3 +5,10 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 *.log
 .DS_Store
+
+# Tool lokal (Claude Code, Impeccable)
+.claude/
+.impeccable/
+
+# File kunci Office saat dokumen terbuka
+~$*

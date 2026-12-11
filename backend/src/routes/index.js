@@ -22,6 +22,8 @@ router.post('/auth/reset-password/verify', auth.verifyResetToken);
 router.post('/auth/reset-password', auth.resetPassword);
 router.get('/auth/me', authenticate, auth.me);
 router.put('/auth/profile', authenticate, auth.updateProfile);
+router.post('/auth/avatar', authenticate, upload.single('avatar'), auth.updateAvatar);
+router.delete('/auth/avatar', authenticate, auth.removeAvatar);
 
 // Semua route di bawah ini wajib login
 router.use(authenticate);

@@ -201,3 +201,20 @@ export function Alert({ children, type = 'error' }) {
     </div>
   );
 }
+
+// ---------- Foto profil (avatar) ----------
+// Menampilkan foto profil pengguna; jika belum ada, tampil huruf pertama nama.
+export function Avatar({ user, size = 36, className = '', style = {} }) {
+  const box = { width: size, height: size, flexShrink: 0, ...style };
+  if (user?.avatar) {
+    return <img src={`/uploads/${user.avatar}`} alt={user.name} className={`rounded-circle object-fit-cover ${className}`} style={box} />;
+  }
+  return (
+    <span
+      className={`rounded-circle fw-bold d-flex align-items-center justify-content-center ${className}`}
+      style={{ ...box, fontSize: size * 0.42 }}
+    >
+      {user?.name?.charAt(0).toUpperCase()}
+    </span>
+  );
+}

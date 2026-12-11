@@ -49,7 +49,6 @@
     "register": "Daftar",
     "noAccount": "Belum punya akun?",
     "haveAccount": "Sudah punya akun?",
-    "demo": "Akun demo",
     "forgot": "Lupa password?"
   },
   "forgot": {
@@ -60,10 +59,7 @@
     "sentText": "Jika {{email}} terdaftar, link untuk mengatur ulang password telah dikirim. Link berlaku 30 menit.",
     "notReceived": "Tidak menerima email? Periksa folder spam, atau tunggu 1 menit lalu kirim ulang.",
     "tryAgain": "Kirim ulang / ganti email",
-    "backToLogin": "Kembali ke halaman login",
-    "devTitle": "Mode pengujian lokal",
-    "devText": "Aplikasi belum terhubung ke server email sungguhan, jadi email tidak masuk ke Gmail/inbox Anda. Email reset ditampung di Mailpit.",
-    "devOpen": "Buka inbox Mailpit"
+    "backToLogin": "Kembali ke halaman login"
   },
   "reset": {
     "title": "Buat password baru",
@@ -220,7 +216,14 @@
     "changePassword": "Ganti Password",
     "currentPassword": "Password Lama",
     "newPassword": "Password Baru",
-    "passwordHint": "Kosongkan jika tidak ingin mengganti password"
+    "passwordHint": "Kosongkan jika tidak ingin mengganti password",
+    "photo": "Foto Profil",
+    "changePhoto": "Ganti Foto",
+    "uploadPhoto": "Unggah Foto",
+    "removePhoto": "Hapus Foto",
+    "photoHint": "JPG, JPEG, atau PNG, maksimal 2 MB.",
+    "photoUpdated": "Foto profil diperbarui",
+    "photoRemoved": "Foto profil dihapus"
   },
   "notif": {
     "new_report": "Laporan baru #{{id}}: {{title}}",

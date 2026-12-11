@@ -13,10 +13,11 @@ const ALLOWED_MIME = ['image/jpeg', 'image/png'];
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-  // Nama file unik: report-<timestamp>-<acak>.<ext>
+  // Nama file unik: report-<timestamp>-<acak>.<ext> (foto laporan) atau avatar-... (foto profil)
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    cb(null, `report-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`);
+    const prefix = file.fieldname === 'avatar' ? 'avatar' : 'report';
+    cb(null, `${prefix}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`);
   },
 });
 
@@ -37,7 +38,7 @@ export const upload = multer({
   limits: { fileSize: 2 * 1024 * 1024 }, // maks 2 MB
 });
 
-// Menghapus file foto lama dari folder uploads (dipakai saat update/delete laporan)
+// Menghapus file foto lama dari folder uploads (dipakai saat update/delete laporan dan ganti/hapus foto profil)
 export function removeUpload(filename) {
   if (!filename) return;
   const file = path.join(UPLOAD_DIR, path.basename(filename));

@@ -133,6 +133,8 @@ Semua endpoint diawali `/api`. Selain `auth/register` dan `auth/login`, wajib he
 | POST   | /auth/login                            | Login, mengembalikan token JWT      | publik        |
 | GET    | /auth/me                               | Data user login                     | semua         |
 | PUT    | /auth/profile                          | Ubah profil / password              | semua         |
+| POST   | /auth/avatar                           | Unggah/ganti foto profil (multipart, `avatar`) | semua |
+| DELETE | /auth/avatar                           | Hapus foto profil                   | semua         |
 | POST   | /auth/forgot-password                  | Kirim link reset password ke email  | publik        |
 | POST   | /auth/reset-password/verify            | Cek link reset masih berlaku        | publik        |
 | POST   | /auth/reset-password                   | Simpan password baru                | publik        |
@@ -178,4 +180,4 @@ MAIL_FROM="Campus Facility FST <alamat@gmail.com>"
 
 `SMTP_PASS` untuk Gmail harus **App Password** (buat di https://myaccount.google.com/apppasswords, perlu verifikasi 2 langkah), bukan password akun Google.
 Uji konfigurasi dengan `npm run mail:test -- emailtujuan@gmail.com`, lalu restart backend.
-Selama masih memakai Mailpit, halaman lupa password menampilkan keterangan **Mode pengujian lokal** dengan tombol menuju inbox Mailpit.
+Selama masih memakai Mailpit, email reset dibaca di **http://localhost:8025**.

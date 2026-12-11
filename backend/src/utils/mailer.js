@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
 const FROM = process.env.MAIL_FROM || 'Campus Facility FST <no-reply@fst.uinjkt.test>';
 
 // Jika memakai Mailpit (SMTP lokal port 1025), email TIDAK dikirim ke inbox sungguhan,
-// melainkan ditampung di web inbox Mailpit. Alamat inbox ini diberitahukan ke frontend.
+// melainkan ditampung di web inbox Mailpit. Alamat inbox ini ditampilkan oleh script npm run mail:test.
 const isLocalHost = ['localhost', '127.0.0.1', '::1'].includes(process.env.SMTP_HOST || 'localhost');
 export const DEV_INBOX =
   isLocalHost && Number(process.env.SMTP_PORT || 1025) === 1025

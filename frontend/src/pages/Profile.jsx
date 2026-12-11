@@ -1,14 +1,20 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Field, PageHeader } from '../components/ui';
+import { Alert, Avatar, Field, PageHeader } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { errorMessage, formatDate } from '../utils/format';
 
+const MAX_SIZE = 2 * 1024 * 1024; // 2 MB, sama dengan batas di backend
+const ALLOWED = ['image/jpeg', 'image/png'];
+
 export default function Profile() {
   const { t, i18n } = useTranslation();
   const toast = useToast();
-  const { user, updateProfile } = useAuth();
+  const { user, updateProfile, updateAvatar, removeAvatar } = useAuth();
+  const fileInput = useRef(null);
+  const [photoError, setPhotoError] = useState('');
+  const [uploading, setUploading] = useState(false);
   const [form, setForm] = useState({ name: user.name, phone: user.phone || '', current_password: '', new_password: '' });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -29,6 +35,38 @@ export default function Profile() {
     }
   }
 
+  // Foto langsung diunggah begitu dipilih
+  async function changePhoto(e) {
+    const file = e.target.files[0];
+    e.target.value = '';
+    setPhotoError('');
+    if (!file) return;
+    if (!ALLOWED.includes(file.type)) return setPhotoError(t('errors.INVALID_FILE_TYPE'));
+    if (file.size > MAX_SIZE) return setPhotoError(t('errors.FILE_TOO_LARGE'));
+    setUploading(true);
+    try {
+      await updateAvatar(file);
+      toast(t('profile.photoUpdated'));
+    } catch (err) {
+      setPhotoError(errorMessage(err, t));
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function deletePhoto() {
+    setPhotoError('');
+    setUploading(true);
+    try {
+      await removeAvatar();
+      toast(t('profile.photoRemoved'));
+    } catch (err) {
+      setPhotoError(errorMessage(err, t));
+    } finally {
+      setUploading(false);
+    }
+  }
+
   return (
     <>
       <PageHeader title={t('nav.profile')} subtitle={t('profile.subtitle')} />
@@ -36,12 +74,31 @@ export default function Profile() {
         <div className="col-lg-4">
           <div className="card shadow-sm h-100">
             <div className="card-body d-flex flex-column align-items-center text-center py-4">
-              <span
-                className="rounded-circle bg-primary-subtle text-primary-emphasis fw-bold d-flex align-items-center justify-content-center fs-2"
-                style={{ width: 80, height: 80 }}
-              >
-                {user.name.charAt(0).toUpperCase()}
-              </span>
+              <Avatar user={user} size={96} className="bg-primary-subtle text-primary-emphasis border" />
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                className="d-none"
+                onChange={changePhoto}
+              />
+              <div className="d-flex gap-2 mt-3">
+                <button
+                  type="button"
+                  className="btn btn-outline-primary btn-sm"
+                  disabled={uploading}
+                  onClick={() => fileInput.current.click()}
+                >
+                  {uploading ? t('common.saving') : user.avatar ? t('profile.changePhoto') : t('profile.uploadPhoto')}
+                </button>
+                {user.avatar && (
+                  <button type="button" className="btn btn-outline-danger btn-sm" disabled={uploading} onClick={deletePhoto}>
+                    {t('profile.removePhoto')}
+                  </button>
+                )}
+              </div>
+              <small className="text-body-tertiary mt-2">{t('profile.photoHint')}</small>
+              {photoError && <div className="w-100 mt-2"><Alert>{photoError}</Alert></div>}
               <h2 className="h5 fw-semibold mt-3 mb-1">{user.name}</h2>
               <p className="small text-body-secondary mb-2">{user.email}</p>
               <span className="badge rounded-pill bg-primary-subtle text-primary-emphasis">{t(`role.${user.role}`)}</span>

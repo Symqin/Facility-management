@@ -6,6 +6,7 @@ import Icon from './Icon';
 import Brand from './Brand';
 import LanguageSwitcher from './LanguageSwitcher';
 import NotificationBell from './NotificationBell';
+import { Avatar } from './ui';
 
 // Menu sidebar. "roles" = role yang boleh melihat menu tersebut.
 const MENU = [
@@ -64,12 +65,7 @@ export default function Layout() {
           onClick={() => setOpen(false)}
           className="d-flex align-items-center gap-2 rounded p-2 text-decoration-none text-white"
         >
-          <span
-            className="avatar rounded-circle fw-bold d-flex align-items-center justify-content-center"
-            style={{ background: 'var(--fst-gold)', color: 'var(--fst-navy)' }}
-          >
-            {user.name.charAt(0).toUpperCase()}
-          </span>
+          <Avatar user={user} size={36} style={{ background: 'var(--fst-gold)', color: 'var(--fst-navy)' }} />
           <span className="min-w-0 lh-sm">
             <span className="d-block text-truncate fw-semibold small">{user.name}</span>
             <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)' }}>{t(`role.${user.role}`)}</span>
