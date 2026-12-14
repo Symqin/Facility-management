@@ -22,7 +22,7 @@ Proyek Akhir Mata Kuliah Pemrograman Berbasis Platform.
 ## Struktur Folder
 
 ```
-mangemenget-fst/
+management-fst/
 ├── docker-compose.yml        # container PostgreSQL
 ├── package.json              # script untuk menjalankan frontend + backend sekaligus
 ├── backend/
