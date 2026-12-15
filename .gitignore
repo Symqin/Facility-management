@@ -6,9 +6,8 @@ backend/uploads/*
 *.log
 .DS_Store
 
-# Tool lokal (Claude Code, Impeccable)
-.claude/
-.impeccable/
-
 # File kunci Office saat dokumen terbuka
 ~$*
+
+# Cadangan dokumen lokal
+docs/backup/
